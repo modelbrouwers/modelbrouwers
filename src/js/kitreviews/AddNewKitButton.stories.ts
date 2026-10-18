@@ -30,11 +30,9 @@ export const Clicked: Story = {
   play: async ({canvasElement}) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', {name: 'Add new kit'}));
-
     const modal = await canvas.findByRole('dialog');
-    expect(modal).toBeVisible();
-
-    const nameField = within(modal).getByLabelText('name');
-    expect(nameField).toBeVisible();
+    await expect(modal).toBeVisible();
+    const nameField = within(modal).getByLabelText('Name');
+    await expect(nameField).toBeVisible();
   },
 };
