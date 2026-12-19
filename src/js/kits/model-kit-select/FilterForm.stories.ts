@@ -7,7 +7,7 @@ import {mockGetKitBrands, mockGetKitScales} from '@/kits/mocks';
 import FilterForm from './FilterForm';
 
 const meta = {
-  title: 'Kits / FilterForm',
+  title: 'Kits / ModelKitSelect / FilterForm',
   component: FilterForm,
   args: {
     onChange: fn(),

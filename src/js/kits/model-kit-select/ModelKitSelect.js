@@ -7,12 +7,12 @@ import {useAsync, useDebounce} from 'react-use';
 import {useImmerReducer} from 'use-immer';
 
 import Loader from '@/components/Loader';
+import ModelKitAdd from '@/components/kits/ModelKitAdd';
 import {getModelKit, listModelKits} from '@/data/kits/modelkit';
 import AddKitModal from '@/kits/AddKitModal';
 
 import FilterForm from './FilterForm';
 import {KitPreviews} from './KitPreview';
-import {ModelKitAdd} from './ModelKitAdd';
 
 const DEBOUNCE = 300; // debounce in ms
 
@@ -246,13 +246,14 @@ const ModelKitSelect = ({modalNode, label, htmlName, allowMultiple = false, sele
     <AddKitModal isOpen={modalOpen} onRequestClose={() => setModalOpen(false)} formId={FORM_ID}>
       <ModelKitAdd
         formId={FORM_ID}
-        brand={createKitData.brand}
-        scale={createKitData.scale}
-        name={createKitData.name}
-        kitNumber={createKitData.kit_number}
-        difficulty={createKitData.difficulty}
-        boxartUUID={createKitData.boxartUUID}
-        onChange={onCreateFieldChange}
+        initialValues={{
+          brand: createKitData.brand,
+          scale: createKitData.scale,
+          name: createKitData.name,
+          kitNumber: createKitData.kit_number,
+          difficulty: createKitData.difficulty,
+          boxartUUID: createKitData.boxartUUID,
+        }}
         onKitAdded={onKitAdded}
       />
     </AddKitModal>

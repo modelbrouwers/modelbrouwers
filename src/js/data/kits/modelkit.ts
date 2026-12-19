@@ -28,7 +28,7 @@ interface ModelKitData {
   brand: BrandData;
   scale: ScaleData;
   kit_number: string;
-  difficulty: 10 | 20 | 30 | 40 | 50;
+  difficulty: 10 | 20 | 30 | 40 | 50 | '10' | '20' | '30' | '40' | '50';
   box_image: {
     small: string;
   };
@@ -56,8 +56,10 @@ export const listModelKits = async (query: ListQueryParameters): Promise<ListRes
   return responseData!;
 };
 
-interface CreateKitData extends Pick<ModelKitData, 'name' | 'kit_number' | 'difficulty'> {
-  box_image_uuid: string;
+export interface CreateKitData extends Pick<ModelKitData, 'name' | 'kit_number' | 'difficulty'> {
+  brand: number;
+  scale: number;
+  box_image_uuid: string | null;
 }
 
 export interface CreateKitResponseData extends ModelKitData {
