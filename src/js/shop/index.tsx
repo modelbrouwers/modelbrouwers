@@ -26,9 +26,11 @@ export default class Page {
     }
   }
 
-  static async initCart(intlProps: IntlConfig) {
+  static async initCart(intlProps: IntlConfig): Promise<void> {
     // find root node for our root component
-    const rootNode = document.getElementById('react-root-shop')!;
+    const rootNode = document.getElementById('react-root-shop');
+    if (!rootNode) return;
+
     this.reactRoot = createRoot(rootNode);
     const {
       csrftoken = '',

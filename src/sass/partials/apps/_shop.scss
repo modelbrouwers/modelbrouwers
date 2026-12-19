@@ -1,10 +1,46 @@
 body.shop {
+  --carousel-height: 250px;
+
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 
+  // navbar
   > .container-fluid {
     width: 100%;
     flex: 0 0 auto;
+  }
+
+  > main {
+    flex-grow: 1; // stretch so that the footer is pushed own
+  }
+
+  > main > .container {
+    padding: 0;
+  }
+
+  .shop-homepage {
+    display: flex;
+    flex-direction: column;
+    row-gap: 30px;
+    margin-block-start: 30px;
+
+    &__carousel {
+      align-self: center;
+      block-size: var(--carousel-height);
+      inline-size: 700px;
+
+      .item {
+        block-size: var(--carousel-height);
+        max-inline-size: 700px;
+
+        img {
+          inline-size: 100%;
+          block-size: 100%;
+          object-fit: cover;
+          object-position: 50% 50%;
+        }
+      }
+    }
   }
 }
