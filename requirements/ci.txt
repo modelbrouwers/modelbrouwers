@@ -356,7 +356,7 @@ sorl-thumbnail==12.11.0
     #   -r requirements/base.txt
 sortedcontainers==2.4.0
     # via trio
-soupsieve==3.0.3
+soupsieve==4.1.6
     # via beautifulsoup4
 sqlparse==0.6.0
     # via

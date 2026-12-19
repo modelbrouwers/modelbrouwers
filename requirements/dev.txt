@@ -444,7 +444,7 @@ sortedcontainers==2.4.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   trio
-soupsieve==3.0.3
+soupsieve==4.1.6
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
