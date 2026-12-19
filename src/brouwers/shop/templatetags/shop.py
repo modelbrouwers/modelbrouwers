@@ -1,7 +1,7 @@
 from django import template
 from django.template import Library, TemplateSyntaxError
 
-from ..models import Category, Product
+from ..models import Category, PaymentMethod, Product
 
 register = Library()
 
@@ -118,3 +118,8 @@ def do_get_active_node(parser, token):
         current_node_var=parser.compile_filter(current_node_var),
         asvar=asvar,
     )
+
+
+@register.inclusion_tag("shop/includes/payment_methods.html")
+def payment_methods():
+    return {"methods": PaymentMethod.objects.filter(enabled=True).order_by("order")}

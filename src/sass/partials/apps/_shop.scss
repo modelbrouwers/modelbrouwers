@@ -12,11 +12,22 @@ body.shop {
   }
 
   > main {
-    flex-grow: 1; // stretch so that the footer is pushed own
+    flex-grow: 1; // stretch so that the footer is pushed down
+    display: flex;
+    flex-direction: column;
   }
 
   > main > .container {
     padding: 0;
+
+    > * {
+      margin-inline-start: -15px;
+      margin-inline-end: -15px;
+    }
+  }
+
+  .shop-main-container {
+    flex-grow: 1; // stretch so that the footer is pushed down
   }
 
   .shop-homepage {
@@ -42,5 +53,39 @@ body.shop {
         }
       }
     }
+  }
+
+  .shop-footer {
+    margin-block-start: 15px;
+    margin-block-end: 15px;
+  }
+
+  .shop-payment-methods {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    column-gap: 5px;
+    align-items: center;
+  }
+
+  .shop-payment-method {
+    block-size: 30px;
+    padding-block: 1px;
+    padding-inline: 4px;
+    border: solid 1px #dddddd;
+    border-radius: 3px;
+    align-content: center;
+    background: linear-gradient(180deg, rgba(247, 247, 247, 1) 70%, rgba(221, 221, 221, 1) 100%);
+
+    &__logo {
+      max-inline-size: 100%;
+      max-block-size: 100%;
+    }
+  }
+
+  .page-footer {
+    margin-block-start: 0;
   }
 }
