@@ -111,12 +111,12 @@ idna==3.18
     # via
     #   requests
     #   yarl
-lxml==6.1.0
+lxml==6.2.1
     # via
     #   -r requirements/base.in
     #   lxml-html-clean
     #   mail-cleaner
-lxml-html-clean==0.4.4
+lxml-html-clean==0.4.8
     # via -r requirements/base.in
 mail-cleaner==1.2.0
     # via -r requirements/base.in

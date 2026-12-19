@@ -217,14 +217,14 @@ idna==3.18
     #   requests
     #   trio
     #   yarl
-lxml==6.1.0
+lxml==6.2.1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   lxml-html-clean
     #   mail-cleaner
     #   pyquery
-lxml-html-clean==0.4.4
+lxml-html-clean==0.4.8
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
