@@ -1,15 +1,14 @@
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
-import React, {useContext, useReducer, useState} from 'react';
+import {useState} from 'react';
 import {createPortal} from 'react-dom';
-import {FormattedMessage} from 'react-intl';
 import {useAsync, useDebounce} from 'react-use';
 import {useImmerReducer} from 'use-immer';
 
 import Loader from '@/components/Loader';
-import ModelKitAdd from '@/components/kits/ModelKitAdd';
 import {getModelKit, listModelKits} from '@/data/kits/modelkit';
 import AddKitModal from '@/kits/AddKitModal';
+import ModelKitAdd from '@/kits/ModelKitAdd';
 
 import FilterForm from './FilterForm';
 import KitPreviews from './KitPreview';
@@ -155,7 +154,21 @@ LoadMore.propTypes = {
   children: PropTypes.node,
 };
 
-const ModelKitSelect = ({modalNode, label, htmlName, allowMultiple = false, selected = []}) => {
+export interface ModelKitSelectProps {
+  htmlName: string;
+  label: React.ReactNode;
+  selected: number[];
+  allowMultiple?: boolean;
+  modalNode?: HTMLElement;
+}
+
+const ModelKitSelect: React.FC<ModelKitSelectProps> = ({
+  modalNode,
+  label,
+  htmlName,
+  allowMultiple = false,
+  selected = [],
+}) => {
   const [modalOpen, setModalOpen] = useState(false);
 
   // track filter parameters & search results
@@ -223,16 +236,6 @@ const ModelKitSelect = ({modalNode, label, htmlName, allowMultiple = false, sele
     });
   };
 
-  const onCreateFieldChange = ({name, value}) => {
-    dispatch({
-      type: 'SET_CREATE_KIT_PARAM',
-      payload: {
-        param: name,
-        value: value,
-      },
-    });
-  };
-
   const onKitAdded = kit => {
     dispatch({
       type: 'KIT_CREATED',
@@ -259,6 +262,7 @@ const ModelKitSelect = ({modalNode, label, htmlName, allowMultiple = false, sele
     </AddKitModal>
   );
 
+  // FIXME: no bootstrap necessary any longer in principle :)
   return (
     <>
       <label htmlFor="id_kits" className="control-label col-sm-2">
@@ -318,12 +322,5 @@ const ModelKitSelect = ({modalNode, label, htmlName, allowMultiple = false, sele
   );
 };
 
-ModelKitSelect.propTypes = {
-  modalNode: PropTypes.instanceOf(HTMLElement),
-  label: PropTypes.string.isRequired,
-  htmlName: PropTypes.string.isRequired,
-  allowMultiple: PropTypes.bool,
-  selected: PropTypes.arrayOf(PropTypes.number),
-};
-
+export default ModelKitSelect;
 export {ModelKitSelect};
