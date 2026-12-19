@@ -7,8 +7,10 @@
         <!-- Indicators -->
         <ol class="carousel-indicators">
             {% for image in  carousel_images %}
-                <li data-target="#shop-carousel{{ forloop.counter0 }}" data-slide-to="{{ forloop.counter0 }}"
-                    class="active"></li>
+                <li
+                    data-target="#shop-carousel"
+                    data-slide-to="{{ forloop.counter0 }}"
+                    {% if forloop.first %}class="active"{% endif %}></li>
             {% endfor %}
         </ol>
 
