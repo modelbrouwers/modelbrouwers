@@ -57,7 +57,7 @@ const DropzoneInput = (props: IInputProps): React.ReactNode => {
 };
 
 const BoxartUpload = () => {
-  const [, , {setValue}] = useField('boxartUUID');
+  const [, , {setValue}] = useField<string | null>('boxartUUID');
 
   const getUploadParams: IDropzoneProps['getUploadParams'] = ({file}) => {
     const body = new FormData();

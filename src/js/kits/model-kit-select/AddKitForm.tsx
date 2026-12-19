@@ -14,12 +14,12 @@ interface DiffultyChoice {
   label: string;
 }
 
-interface FormValues {
+export interface FormValues {
   brand: ListBrandData | null;
   scale: ScaleData | null;
   name: string;
   kit_number: string;
-  boxartUUID: string;
+  boxartUUID: string | null;
   difficulty: DiffultyChoice['value'] | '';
 }
 
@@ -51,7 +51,7 @@ const AddKitForm: React.FC<AddKitFormProps> = ({formId, onSubmit, initialValues}
       scale: initialValues?.scale ?? null,
       name: initialValues?.name ?? '',
       kit_number: initialValues?.kit_number ?? '',
-      boxartUUID: '',
+      boxartUUID: null,
       difficulty: initialValues?.difficulty ?? '30',
     }}
     onSubmit={onSubmit}
