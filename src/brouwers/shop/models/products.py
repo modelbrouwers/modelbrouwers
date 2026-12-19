@@ -19,7 +19,7 @@ MIN_RATING = 1
 class Product(models.Model):
     name = models.CharField(_("name"), max_length=200)
     slug = models.SlugField(_("slug"), max_length=200, unique=True)
-    model_name = models.CharField(_("model name"), max_length=30)
+    model_name = models.CharField(_("model name"), max_length=100)
     stock = models.PositiveIntegerField(
         _("stock"), help_text=_("Number of items in stock")
     )
@@ -151,7 +151,7 @@ class ProductImage(models.Model):
 
 
 class ProductManufacturer(models.Model):
-    name = models.CharField(_("manufacturer"), max_length=30)
+    name = models.CharField(_("manufacturer"), max_length=100)
 
     class Meta:
         verbose_name = _("product manufacturer")
