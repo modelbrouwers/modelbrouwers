@@ -24,7 +24,7 @@ const KitPreview: React.FC<KitPreviewProps> = ({htmlName, inputType, kit, select
   };
 
   return (
-    <div className="col-xs-12 col-sm-4 col-md-3 col-xl-2 preview">
+    <div className="kit-select-preview">
       <input
         type={inputType}
         name={htmlName}
@@ -36,13 +36,22 @@ const KitPreview: React.FC<KitPreviewProps> = ({htmlName, inputType, kit, select
           onToggle(kit, checked);
         }}
       />
-      <label htmlFor={`__modelkit_${kit.id}`} title={kit.name} className="thumbnail">
-        <img src={thumbImg} className="img-responsive" onError={onThumbError} alt="boxart" />
-        <span className="h5">
-          <strong>
-            {kit.name}
-            {kit.kit_number ? <small>{kit.kit_number}</small> : null}
-          </strong>
+      <label
+        htmlFor={`__modelkit_${kit.id}`}
+        title={kit.name}
+        className="kit-select-preview__label"
+      >
+        <img
+          src={thumbImg}
+          className="kit-select-preview__boxart"
+          onError={onThumbError}
+          alt="boxart"
+        />
+        <span className="kit-select-preview__details">
+          <span className="kit-select-preview__kitname">{kit.name}</span>
+          {kit.kit_number && (
+            <small className="kit-select-preview__kitnumber">{kit.kit_number}</small>
+          )}
         </span>
       </label>
       <i className="fa fa-check fa-3x" />
@@ -66,7 +75,7 @@ const KitPreviews: React.FC<KitPreviewsProps> = ({
   onToggle,
 }) => {
   return (
-    <>
+    <div className="kit-select-previews">
       {kits.map(kit => (
         <KitPreview
           key={kit.id}
@@ -77,7 +86,7 @@ const KitPreviews: React.FC<KitPreviewsProps> = ({
           onToggle={onToggle}
         />
       ))}
-    </>
+    </div>
   );
 };
 
