@@ -56,7 +56,7 @@ diff-match-patch==20241021
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   django-import-export
-django==5.2.18
+django==5.2.20
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
@@ -252,7 +252,7 @@ nh3==0.3.6
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   django-nh3
-oauthlib==4.0.0
+oauthlib==4.0.1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
