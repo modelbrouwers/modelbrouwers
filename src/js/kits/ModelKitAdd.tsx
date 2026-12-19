@@ -39,4 +39,3 @@ const ModelKitAdd: React.FC<ModelKitAddProps> = ({formId, initialValues, onKitAd
 };
 
 export default ModelKitAdd;
-export {ModelKitAdd};

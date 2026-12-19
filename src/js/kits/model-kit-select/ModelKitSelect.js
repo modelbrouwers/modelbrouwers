@@ -12,7 +12,7 @@ import {getModelKit, listModelKits} from '@/data/kits/modelkit';
 import AddKitModal from '@/kits/AddKitModal';
 
 import FilterForm from './FilterForm';
-import {KitPreviews} from './KitPreview';
+import KitPreviews from './KitPreview';
 
 const DEBOUNCE = 300; // debounce in ms
 

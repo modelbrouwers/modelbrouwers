@@ -22,7 +22,7 @@ interface ListQueryParameters {
   page?: number;
 }
 
-interface ModelKitData {
+export interface ModelKitData {
   id: number;
   name: string;
   brand: BrandData;

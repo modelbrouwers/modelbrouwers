@@ -1,9 +1,18 @@
-import PropTypes from 'prop-types';
-import React, {useState} from 'react';
+import {useState} from 'react';
+
+import type {ModelKitData} from '@/data/kits/modelkit';
 
 const DEFAULT_THUMB = '/static/images/thumb.png';
 
-const KitPreview = ({htmlName, inputType, kit, selected = false, onToggle = () => {}}) => {
+interface KitPreviewProps {
+  kit: ModelKitData;
+  htmlName: string;
+  inputType: 'checkbox' | 'radio';
+  selected: boolean;
+  onToggle: (kit: ModelKitData, checked: boolean) => void;
+}
+
+const KitPreview: React.FC<KitPreviewProps> = ({htmlName, inputType, kit, selected, onToggle}) => {
   const thumb = kit.box_image ? kit.box_image.small : undefined;
   const [thumbImg, setThumbImg] = useState(thumb || DEFAULT_THUMB);
   const [errored, setErrored] = useState(false);
@@ -14,11 +23,6 @@ const KitPreview = ({htmlName, inputType, kit, selected = false, onToggle = () =
     setErrored(true);
   };
 
-  const onChange = event => {
-    const {checked} = event.target;
-    onToggle(kit, checked);
-  };
-
   return (
     <div className="col-xs-12 col-sm-4 col-md-3 col-xl-2 preview">
       <input
@@ -27,7 +31,10 @@ const KitPreview = ({htmlName, inputType, kit, selected = false, onToggle = () =
         defaultChecked={selected}
         id={`__modelkit_${kit.id}`}
         value={kit.id}
-        onChange={onChange}
+        onChange={event => {
+          const {checked} = event.target;
+          onToggle(kit, checked);
+        }}
       />
       <label htmlFor={`__modelkit_${kit.id}`} title={kit.name} className="thumbnail">
         <img src={thumbImg} className="img-responsive" onError={onThumbError} alt="boxart" />
@@ -43,15 +50,21 @@ const KitPreview = ({htmlName, inputType, kit, selected = false, onToggle = () =
   );
 };
 
-KitPreview.propTypes = {
-  htmlName: PropTypes.string.isRequired,
-  inputType: PropTypes.oneOf(['checkbox', 'radio']).isRequired,
-  kit: PropTypes.object.isRequired,
-  selected: PropTypes.bool,
-  onToggle: PropTypes.func,
-};
+export interface KitPreviewsProps {
+  kits: ModelKitData[];
+  htmlName: string;
+  inputType: 'checkbox' | 'radio';
+  selected: number[];
+  onToggle: (kit: ModelKitData, checked: boolean) => void;
+}
 
-const KitPreviews = ({htmlName, inputType = 'checkbox', selected = [], kits = [], onToggle}) => {
+const KitPreviews: React.FC<KitPreviewsProps> = ({
+  htmlName,
+  inputType,
+  selected,
+  kits = [],
+  onToggle,
+}) => {
   return (
     <>
       {kits.map(kit => (
@@ -68,12 +81,4 @@ const KitPreviews = ({htmlName, inputType = 'checkbox', selected = [], kits = []
   );
 };
 
-KitPreviews.propTypes = {
-  htmlName: PropTypes.string.isRequired,
-  inputType: PropTypes.oneOf(['checkbox', 'radio']).isRequired,
-  selected: PropTypes.arrayOf(PropTypes.number),
-  kits: PropTypes.arrayOf(PropTypes.object),
-  onToggle: PropTypes.func.isRequired,
-};
-
-export {KitPreviews, KitPreview};
+export default KitPreviews;
