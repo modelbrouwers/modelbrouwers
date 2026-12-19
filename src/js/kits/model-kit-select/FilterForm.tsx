@@ -12,10 +12,12 @@ const NAME_FIELD_LABEL = defineMessage({
 });
 
 interface FilterFormProps {
+  labelId: string;
+  className?: string;
   onChange: (event: any) => void;
 }
 
-const FilterForm: React.FC<FilterFormProps> = ({onChange}) => {
+const FilterForm: React.FC<FilterFormProps> = ({labelId, className, onChange}) => {
   const intl = useIntl();
   // pre-load the brands and scales to filter kits on
   const {
@@ -32,7 +34,7 @@ const FilterForm: React.FC<FilterFormProps> = ({onChange}) => {
   if (error) throw error;
 
   return (
-    <div className="row kit-filter-form">
+    <fieldset className={`kit-filter-form ${className}`} aria-labelledby={labelId}>
       <Select<ListBrandData>
         name="brand"
         isLoading={loading}
@@ -68,7 +70,7 @@ const FilterForm: React.FC<FilterFormProps> = ({onChange}) => {
         aria-label={intl.formatMessage(NAME_FIELD_LABEL)}
         placeholder={intl.formatMessage(NAME_FIELD_LABEL)}
       />
-    </div>
+    </fieldset>
   );
 };
 

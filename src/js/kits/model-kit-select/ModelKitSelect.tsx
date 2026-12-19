@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
-import {useState} from 'react';
+import {useId, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {useAsync, useDebounce} from 'react-use';
 import {useImmerReducer} from 'use-immer';
@@ -169,6 +169,7 @@ const ModelKitSelect: React.FC<ModelKitSelectProps> = ({
   allowMultiple = false,
   selected = [],
 }) => {
+  const fieldsetLabelId = useId();
   const [modalOpen, setModalOpen] = useState(false);
 
   // track filter parameters & search results
@@ -263,20 +264,43 @@ const ModelKitSelect: React.FC<ModelKitSelectProps> = ({
   );
 
   // FIXME: no bootstrap necessary any longer in principle :)
+  // TODO: display help text & validation errors
   return (
-    <>
-      <label htmlFor="id_kits" className="control-label col-sm-2">
-        {' '}
-        {label}{' '}
-      </label>
+    <div className="kit-select">
+      <span id={fieldsetLabelId} className="kit-select__label">
+        {label}
+      </span>
+
+      <FilterForm
+        labelId={fieldsetLabelId}
+        className="kit-select__filter-form"
+        onChange={onSearchFieldChange}
+      />
+
+      <div className="kit-select__previews">
+        {loading ? (
+          <Loader />
+        ) : (
+          <KitPreviews
+            kits={allKits}
+            htmlName={htmlName}
+            inputType={allowMultiple ? 'checkbox' : 'radio'}
+            selected={selectedIds}
+            onToggle={(kit, checked) =>
+              dispatch({
+                type: 'TOGGLE_KIT',
+                payload: {kit, checked},
+              })
+            }
+          />
+        )}
+      </div>
+
       <div className="col-sm-10">
         <div>
           {/* help text*/}
           {/* validation errors*/}
         </div>
-        <FilterForm onChange={onSearchFieldChange} />
-
-        {loading ? <Loader /> : null}
 
         <div
           className={classNames('row', 'kit-suggestions', {
@@ -299,18 +323,6 @@ const ModelKitSelect: React.FC<ModelKitSelectProps> = ({
             </div>
           ) : null}
 
-          <KitPreviews
-            kits={allKits}
-            htmlName={htmlName}
-            inputType={allowMultiple ? 'checkbox' : 'radio'}
-            selected={selectedIds}
-            onToggle={(kit, checked) =>
-              dispatch({
-                type: 'TOGGLE_KIT',
-                payload: {kit, checked},
-              })
-            }
-          />
           <LoadMore
             show={hasNext}
             loading={loading}
@@ -318,7 +330,7 @@ const ModelKitSelect: React.FC<ModelKitSelectProps> = ({
           />
         </div>
       </div>
-    </>
+    </div>
   );
 };
 
