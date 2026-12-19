@@ -1,0 +1,12 @@
+{% load i18n %}
+<ul class="shop-payment-methods" aria-label="{% trans 'Supported payment methods' %}">
+    {% for method in methods %}
+        <li class="shop-payment-method">
+            {% if method.logo %}
+                <img src="{{ method.logo.url }}" alt="{{ method.name }}" title="{{ method.name }}" class="shop-payment-method__logo" />
+            {% else %}
+                {{ method.name }}
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>

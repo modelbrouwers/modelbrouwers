@@ -1,13 +1,5 @@
-.category {
-  &__search-container {
-    margin: 1rem auto;
-  }
-
-  &__carousel,
-  &__carousel-item {
-    height: 300px;
-  }
-}
+@use '../../modules/bem';
+@use '../../modules/responsive';
 
 .category-card {
   display: block;
@@ -15,16 +7,16 @@
   text-align: center;
   width: 140px;
 
-  &__img {
+  @include bem.element('img') {
     width: 100%;
   }
 
-  &__name {
+  @include bem.element('name') {
     display: block;
     width: 100%;
   }
 
-  @include gt-mobile {
+  @include responsive.gt-mobile {
     border: solid 1px $default-border-color;
     border-radius: 4px;
     width: 100%;

@@ -1,0 +1,15 @@
+.page-footer {
+  inline-size: 100%;
+  max-inline-size: 1200px;
+  margin-inline: auto;
+  padding-block-end: 15px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+
+  form#logout button {
+    border: 0;
+    padding-block: 0;
+    vertical-align: baseline;
+  }
+}

@@ -1,18 +1,27 @@
-{% extends "base.html" %}{% load i18n cache thumbnail sniplates %}
+{% extends "base.html" %}{% load i18n cache thumbnail sniplates shop %}
 {% block data-page %}data-page="shop"{% endblock %}
 {% block body-class %}shop{% endblock %}
 {% block title %} {% trans "Shop" %}{% endblock %}
 
 {% block sub-nav %}{% endblock %}
 
-{% block content %}
-    <div
-        id="react-root-shop"
-        data-csrftoken="{{ csrf_token }}"
-        data-index-path="{% url 'shop:index' %}"
-        data-cart-detail-path="{{ cart_url }}"
-        data-checkout-path="{% url 'shop:checkout' %}"
-        data-confirm-path="{% url 'shop:confirm-checkout' %}"
-    ></div>
-    <div id="react-topbar-cart" class="cart"></div>
-{% endblock content %}
+{% block main %}
+    <div class="container shop-main-container">
+        {% block content %}
+            <div
+                id="react-root-shop"
+                data-csrftoken="{{ csrf_token }}"
+                data-index-path="{% url 'shop:index' %}"
+                data-cart-detail-path="{{ cart_url }}"
+                data-checkout-path="{% url 'shop:checkout' %}"
+                data-confirm-path="{% url 'shop:confirm-checkout' %}"
+            ></div>
+            <div id="react-topbar-cart" class="cart"></div>
+        {% endblock content %}
+    </div>
+
+    <div class="shop-footer container">
+        {% payment_methods %}
+    </div>
+{% endblock main %}
+
