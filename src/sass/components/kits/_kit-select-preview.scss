@@ -1,0 +1,66 @@
+@use '../../modules/bem';
+@use '../../modules/responsive';
+@use '../../partials/colors';
+
+.kit-select-previews {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 30px;
+  row-gap: 30px;
+
+  @include responsive.lte-mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kit-select-preview {
+  position: relative;
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    display: none;
+    @include selected-fa; // TODO: convert to SASS modules
+  }
+
+  @include bem.element('label') {
+    position: relative;
+    cursor: pointer;
+    padding: 4px;
+    border: solid 1px #dddddd;
+    background-color: #ffffff;
+    border-radius: 4px;
+
+    &:hover {
+      border: solid 1px colors.$main-light-blue;
+    }
+  }
+
+  @include bem.element('boxart') {
+    min-block-size: 120px;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  @include bem.element('details') {
+    display: flex;
+    column-gap: 10px;
+    justify-content: space-between;
+    align-items: end;
+    padding-block-start: 5px;
+    padding-block-end: 5px;
+    font-size: 14px;
+  }
+
+  @include bem.element('kitname') {
+    font-weight: 700;
+    line-height: 1.1;
+    @include ellipsis;
+  }
+
+  @include bem.element('kitnumber') {
+    font-size: 75%;
+    color: #777;
+    line-height: 1;
+  }
+}
