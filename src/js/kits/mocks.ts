@@ -1,29 +1,36 @@
 import {HttpResponse, http} from 'msw';
 
 import {API_ROOT} from '@/constants';
-import {ModelKitData} from '@/data/kits/modelkit';
+import type {ListBrandData} from '@/data/kits/brand';
+import type {
+  CreateKitData,
+  CreateKitResponseData,
+  ListResponseData,
+  ModelKitData,
+} from '@/data/kits/modelkit';
+import {ScaleData} from '@/data/kits/scale';
+
+const BRANDS: ListBrandData[] = [
+  {
+    id: 1,
+    name: 'Revell',
+    is_active: true,
+  },
+];
 
 export const mockGetKitBrands = () =>
-  http.get(`${API_ROOT}api/v1/kits/brand/`, () =>
-    HttpResponse.json([
-      {
-        id: 1,
-        name: 'Revell',
-        is_active: true,
-      },
-    ]),
-  );
+  http.get(`${API_ROOT}api/v1/kits/brand/`, () => HttpResponse.json<ListBrandData[]>(BRANDS));
+
+const SCALES: ScaleData[] = [
+  {
+    id: 1,
+    scale: 48,
+    __str__: '1/48',
+  },
+];
 
 export const mockGetKitScales = () =>
-  http.get(`${API_ROOT}api/v1/kits/scale/`, () =>
-    HttpResponse.json([
-      {
-        id: 1,
-        scale: 48,
-        __str__: '1/48',
-      },
-    ]),
-  );
+  http.get(`${API_ROOT}api/v1/kits/scale/`, () => HttpResponse.json<ScaleData[]>(SCALES));
 
 export const DEFAULT_KITS: ModelKitData[] = [
   {
@@ -69,3 +76,60 @@ export const DEFAULT_KITS: ModelKitData[] = [
     },
   },
 ];
+
+export const mockGetKit = (kits: ModelKitData[] = DEFAULT_KITS) =>
+  http.get<{id: string}>(`${API_ROOT}api/v1/kits/kit/:id/`, ({params}) => {
+    const lookupId = parseInt(params.id);
+    const kit = kits.find(kit => kit.id === lookupId);
+    if (!kit) throw new Error(`No kit with ID ${lookupId} defined`);
+    return HttpResponse.json<ModelKitData>(kit);
+  });
+
+export const mockListKits = (
+  kits: ModelKitData[] = DEFAULT_KITS,
+  delay: number = 0,
+  hasNext: boolean = false,
+) =>
+  http.get(`${API_ROOT}api/v1/kits/kit/`, async ({request}) => {
+    const url = new URL(request.url);
+    const brand = url.searchParams.get('brand');
+    const brandId = brand ? parseInt(brand) : null;
+    const scale = url.searchParams.get('scale');
+    const scaleId = scale ? parseInt(scale) : null;
+    const name = url.searchParams.get('name');
+    const page = parseInt(url.searchParams.get('page') ?? '1');
+    const nextUrl = new URL(request.url);
+    nextUrl.searchParams.set('page', (page + 1).toString());
+
+    const filteredKits = kits.filter(kit => {
+      if (brandId && kit.brand.id !== brandId) return false;
+      if (scaleId && kit.scale.id !== scaleId) return false;
+      if (name && !kit.name.toLowerCase().includes(name.toLowerCase())) return false;
+      return true;
+    });
+
+    await new Promise(r => setTimeout(r, delay));
+    return HttpResponse.json<ListResponseData>({
+      count: filteredKits.length,
+      paginate_by: 10,
+      previous: null,
+      next: hasNext && filteredKits.length ? nextUrl.toString() : null,
+      results: filteredKits,
+    });
+  });
+
+export const mockPostKit = () =>
+  http.post<{}, CreateKitData>(`${API_ROOT}api/v1/kits/kit/`, async ({request}) => {
+    const body = await request.json();
+    const kitResponse: CreateKitResponseData = {
+      id: 67,
+      name: body.name,
+      brand: {...BRANDS.find(brand => brand.id === body.brand)!, logo: {small: ''}},
+      scale: SCALES.find(scale => scale.id === body.scale)!,
+      kit_number: body.kit_number,
+      difficulty: body.difficulty, // TODO: parse to int
+      box_image: {small: ''}, // TODO
+      url_kitreviews: '#kitreviews',
+    };
+    return HttpResponse.json<CreateKitResponseData>(kitResponse);
+  });

@@ -3,7 +3,7 @@ import {get, post} from '@/data/api-client';
 import type {BrandData} from './brand';
 import type {ScaleData} from './scale';
 
-interface ListQueryParameters {
+export interface ListQueryParameters {
   /**
    * ID of the brand.
    */
@@ -35,11 +35,11 @@ export interface ModelKitData {
 }
 
 export const getModelKit = async (id: number): Promise<ModelKitData> => {
-  const cart = await get<ModelKitData>(`kits/kit/${id}/`);
-  return cart!;
+  const kit = await get<ModelKitData>(`kits/kit/${id}/`);
+  return kit!;
 };
 
-interface ListResponseData {
+export interface ListResponseData {
   count: number;
   paginate_by: number;
   previous: string | null;

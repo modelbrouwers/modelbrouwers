@@ -11,7 +11,7 @@ export interface LoaderProps {
  */
 const Loader: React.FC<LoaderProps> = ({center, size = 4}) => {
   return (
-    <div className={clsx('loader', {'loader--centered': center})}>
+    <div className={clsx('loader', {'loader--centered': center})} role="status">
       <span className="sr-only">Loading...</span>
       <i
         className={clsx('loader__spinner', 'fa', 'fa-pulse', 'fa-spinner', `fa-${size}x`)}

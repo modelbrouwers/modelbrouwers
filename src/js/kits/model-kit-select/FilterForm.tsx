@@ -3,18 +3,37 @@ import {defineMessage, useIntl} from 'react-intl';
 import Select from 'react-select';
 import {useAsync} from 'react-use';
 
-import {type ListBrandData, listBrands} from '@/data/kits/brand';
-import {type ScaleData, listScales} from '@/data/kits/scale';
+import {listBrands} from '@/data/kits/brand';
+import type {ListBrandData} from '@/data/kits/brand';
+import {listScales} from '@/data/kits/scale';
+import type {ScaleData} from '@/data/kits/scale';
 
 const NAME_FIELD_LABEL = defineMessage({
   description: 'Kit search form: name field label',
   defaultMessage: 'filter by name',
 });
 
+interface BrandChangeData {
+  name: 'brand';
+  value: ListBrandData | null;
+}
+
+interface ScaleChangeData {
+  name: 'scale';
+  value: ScaleData | null;
+}
+
+interface NameChangeData {
+  name: 'name';
+  value: string;
+}
+
+export type FilterFormFieldChangeData = BrandChangeData | ScaleChangeData | NameChangeData;
+
 interface FilterFormProps {
   labelId: string;
   className?: string;
-  onChange: (event: any) => void;
+  onChange: (change: FilterFormFieldChangeData) => void;
 }
 
 const FilterForm: React.FC<FilterFormProps> = ({labelId, className, onChange}) => {
@@ -65,7 +84,7 @@ const FilterForm: React.FC<FilterFormProps> = ({labelId, className, onChange}) =
         onChange={event => {
           const newQuery = event.target.value;
           setQuery(newQuery);
-          onChange(event);
+          onChange({name: 'name', value: newQuery});
         }}
         aria-label={intl.formatMessage(NAME_FIELD_LABEL)}
         placeholder={intl.formatMessage(NAME_FIELD_LABEL)}
