@@ -1,6 +1,15 @@
 import type {Meta, StoryObj} from '@storybook/react-webpack5';
 
-import {DEFAULT_KITS, mockGetKitBrands, mockGetKitScales} from '@/kits/mocks';
+import {expect, userEvent, within} from 'storybook/test';
+
+import {
+  DEFAULT_KITS,
+  mockGetKit,
+  mockGetKitBrands,
+  mockGetKitScales,
+  mockListKits,
+  mockPostKit,
+} from '@/kits/mocks';
 
 import ModelKitSelect from './ModelKitSelect';
 
@@ -10,7 +19,7 @@ const meta = {
   args: {
     htmlName: 'kit',
     label: 'Kit',
-    selected: [],
+    initialSelectedIDs: [],
     allowMultiple: false,
   },
   parameters: {
@@ -18,7 +27,7 @@ const meta = {
       handlers: {
         kitBrands: [mockGetKitBrands()],
         kitScales: [mockGetKitScales()],
-        kits: [],
+        kits: [mockGetKit(DEFAULT_KITS), mockListKits(DEFAULT_KITS), mockPostKit()],
       },
     },
   },
@@ -44,6 +53,24 @@ export const Multiple: Story = {
 
 export const WithSelectedKit: Story = {
   args: {
-    selected: [2],
+    initialSelectedIDs: [2],
+  },
+};
+
+export const Loading: Story = {
+  parameters: {
+    msw: {
+      handlers: {
+        kits: [mockListKits(DEFAULT_KITS, 1000 * 2, true), mockPostKit()], // load for 2s
+      },
+    },
+  },
+  play: async ({canvasElement}) => {
+    const canvas = within(canvasElement);
+    await userEvent.type(canvas.getByLabelText('filter by name'), 'some query');
+    await expect(await canvas.findByRole('status')).toBeVisible();
+    await expect(
+      await canvas.findByRole('link', {name: /or add a new kit/}, {timeout: 3000}),
+    ).toBeVisible();
   },
 };
