@@ -10,10 +10,10 @@ const meta = {
   title: 'Kits / ModelKitSelect / KitPreviews',
   component: KitPreviews,
   args: {
+    kits: DEFAULT_KITS,
     htmlName: 'kit',
     inputType: 'radio',
     selected: [],
-    kits: DEFAULT_KITS,
     onToggle: fn(),
   },
   parameters: {

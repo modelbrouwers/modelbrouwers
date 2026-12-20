@@ -10,6 +10,7 @@ const meta = {
   title: 'Kits / ModelKitSelect / FilterForm',
   component: FilterForm,
   args: {
+    labelId: 'kit',
     onChange: fn(),
   },
   parameters: {

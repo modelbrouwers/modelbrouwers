@@ -65,7 +65,7 @@ export interface KitPreviewsProps {
   inputType: 'checkbox' | 'radio';
   selected: number[];
   onToggle: (kit: ModelKitData, checked: boolean) => void;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 const KitPreviews: React.FC<KitPreviewsProps> = ({
