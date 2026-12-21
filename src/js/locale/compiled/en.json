@@ -95,6 +95,12 @@
       "value": "Rules"
     }
   ],
+  "9RP8Pe": [
+    {
+      "type": 0,
+      "value": "filter by name"
+    }
+  ],
   "9Xc4ce": [
     {
       "type": 0,
@@ -363,12 +369,6 @@
     {
       "type": 0,
       "value": "View outside of forum"
-    }
-  ],
-  "kits.filter.byName": [
-    {
-      "type": 0,
-      "value": "filter by name"
     }
   ],
   "komVq4": [

@@ -5,8 +5,7 @@ import {FormattedMessage} from 'react-intl';
 import FAIcon from '@/components/FAIcon';
 import {CreateKitResponseData} from '@/data/kits/modelkit';
 import AddKitModal from '@/kits/AddKitModal';
-
-import KitReviewKitAdd from './KitreviewKitAdd';
+import ModelKitAdd from '@/kits/ModelKitAdd';
 
 const FORM_ID = 'add-kit-form';
 
@@ -20,7 +19,7 @@ const AddNewKitButton: React.FC<AddNewKitButtonProps> = ({modalNode, onKitAdded}
 
   const modal = (
     <AddKitModal isOpen={modalOpen} onRequestClose={() => setModalOpen(false)} formId={FORM_ID}>
-      <KitReviewKitAdd onKitAdded={onKitAdded} formId={FORM_ID} />
+      <ModelKitAdd onKitAdded={onKitAdded} formId={FORM_ID} />
     </AddKitModal>
   );
 

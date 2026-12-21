@@ -3,7 +3,7 @@ import {get, post} from '@/data/api-client';
 import type {BrandData} from './brand';
 import type {ScaleData} from './scale';
 
-interface ListQueryParameters {
+export interface ListQueryParameters {
   /**
    * ID of the brand.
    */
@@ -22,24 +22,24 @@ interface ListQueryParameters {
   page?: number;
 }
 
-interface ModelKitData {
+export interface ModelKitData {
   id: number;
   name: string;
   brand: BrandData;
   scale: ScaleData;
   kit_number: string;
-  difficulty: 10 | 20 | 30 | 40 | 50;
+  difficulty: 10 | 20 | 30 | 40 | 50 | '10' | '20' | '30' | '40' | '50';
   box_image: {
     small: string;
   };
 }
 
 export const getModelKit = async (id: number): Promise<ModelKitData> => {
-  const cart = await get<ModelKitData>(`kits/kit/${id}/`);
-  return cart!;
+  const kit = await get<ModelKitData>(`kits/kit/${id}/`);
+  return kit!;
 };
 
-interface ListResponseData {
+export interface ListResponseData {
   count: number;
   paginate_by: number;
   previous: string | null;
@@ -56,8 +56,10 @@ export const listModelKits = async (query: ListQueryParameters): Promise<ListRes
   return responseData!;
 };
 
-interface CreateKitData extends Pick<ModelKitData, 'name' | 'kit_number' | 'difficulty'> {
-  box_image_uuid: string;
+export interface CreateKitData extends Pick<ModelKitData, 'name' | 'kit_number' | 'difficulty'> {
+  brand: number;
+  scale: number;
+  box_image_uuid: string | null;
 }
 
 export interface CreateKitResponseData extends ModelKitData {

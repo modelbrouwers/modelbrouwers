@@ -95,6 +95,12 @@
       "value": "Regels"
     }
   ],
+  "9RP8Pe": [
+    {
+      "type": 0,
+      "value": "zoek op naam"
+    }
+  ],
   "9Xc4ce": [
     {
       "type": 0,
@@ -363,12 +369,6 @@
     {
       "type": 0,
       "value": "Open buiten het forum"
-    }
-  ],
-  "kits.filter.byName": [
-    {
-      "type": 0,
-      "value": "zoek op naam"
     }
   ],
   "komVq4": [
