@@ -38,3 +38,5 @@ const init = async () => {
 };
 
 init();
+
+export {init};
