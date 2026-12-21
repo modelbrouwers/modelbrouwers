@@ -61,7 +61,7 @@ export const Loading: Story = {
   parameters: {
     msw: {
       handlers: {
-        kits: [mockListKits(DEFAULT_KITS, 1000 * 2, true), mockPostKit()], // load for 2s
+        kits: [mockListKits(DEFAULT_KITS, 1000 * 2), mockPostKit()], // load for 2s
       },
     },
   },
