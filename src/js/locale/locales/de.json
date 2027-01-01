@@ -79,6 +79,11 @@
     "description": "Groupbuild inset in forum post, rules title",
     "originalDefault": "Rules"
   },
+  "9RP8Pe": {
+    "defaultMessage": "filter by name",
+    "description": "Kit search form: name field label",
+    "originalDefault": "filter by name"
+  },
   "9Xc4ce": {
     "defaultMessage": "Success!",
     "description": "Confirmation title",
@@ -258,10 +263,6 @@
     "defaultMessage": "View outside of forum",
     "description": "Groupbuild inset in forum post, open main website link",
     "originalDefault": "View outside of forum"
-  },
-  "kits.filter.byName": {
-    "defaultMessage": "filter by name",
-    "originalDefault": "filter by name"
   },
   "komVq4": {
     "defaultMessage": "Personal details",

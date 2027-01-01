@@ -1,14 +1,11 @@
 import type {Meta, StoryObj} from '@storybook/react-webpack5';
-import {HttpResponse, http} from 'msw';
 import {useEffect} from 'react';
 
 import {expect, userEvent, within} from 'storybook/test';
 
-import {API_ROOT} from '@/constants';
-import type {ListBrandData} from '@/data/kits/brand';
-import type {ScaleData} from '@/data/kits/scale';
+import {mockGetKitBrands, mockGetKitScales} from '@/kits/mocks';
 
-import Page from './index.js';
+import Page from './index';
 
 interface Args {}
 
@@ -19,7 +16,7 @@ const RenderPage: React.FC = () => {
   return null;
 };
 
-export default {
+const meta = {
   title: 'Kitreviews / Index',
   render: () => <RenderPage />,
   decorators: [
@@ -34,34 +31,16 @@ export default {
   parameters: {
     msw: {
       handlers: {
-        kitBrands: [
-          http.get(`${API_ROOT}api/v1/kits/brand/`, () =>
-            HttpResponse.json<ListBrandData[]>([
-              {
-                id: 1,
-                name: 'Revell',
-                is_active: true,
-              },
-            ]),
-          ),
-        ],
-        kitScales: [
-          http.get(`${API_ROOT}api/v1/kits/scale/`, () =>
-            HttpResponse.json<ScaleData[]>([
-              {
-                id: 1,
-                scale: 48,
-                __str__: '1/48',
-              },
-            ]),
-          ),
-        ],
+        kitBrands: [mockGetKitBrands()],
+        kitScales: [mockGetKitScales()],
       },
     },
   },
 } satisfies Meta<Args>;
 
-type Story = StoryObj<Args>;
+export default meta;
+
+type Story = StoryObj<typeof meta>;
 
 export const OpenAddKitModal: Story = {
   play: async ({canvasElement}) => {

@@ -1,0 +1,23 @@
+@use '../../modules/responsive';
+
+.kit-filter-form {
+  display: flex;
+  flex-direction: row;
+  column-gap: 30px;
+  align-items: center;
+
+  > * {
+    flex-basis: 100%;
+    inline-size: 100%;
+  }
+
+  @include responsive.lte-mobile {
+    flex-direction: column;
+    row-gap: 15px;
+  }
+
+  &:before,
+  &:after {
+    display: none;
+  }
+}

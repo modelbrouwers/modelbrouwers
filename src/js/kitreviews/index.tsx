@@ -26,7 +26,7 @@ export default class Page {
         <AddNewKitButton
           modalNode={modalNode}
           onKitAdded={kit => {
-            window.location = kit.url_kitreviews;
+            window.location.href = kit.url_kitreviews;
           }}
         />
       </IntlProvider>,

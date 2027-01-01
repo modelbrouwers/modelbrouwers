@@ -1,0 +1,45 @@
+@use '../../modules/bem';
+@use '../../modules/responsive';
+@use '../../partials/colors';
+
+.kit-select {
+  display: grid;
+  grid-template-columns: 1fr 6fr;
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    'label filter-form'
+    '_ previews';
+  column-gap: 30px;
+  row-gap: 15px;
+
+  @include bem.element('label') {
+    grid-area: label;
+    align-self: center;
+    justify-self: end;
+  }
+
+  @include bem.element('filter-form') {
+    grid-area: filter-form;
+  }
+
+  @include bem.element('previews') {
+    grid-area: previews;
+  }
+
+  @include bem.element('add-kit') {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    &:hover,
+    &:active,
+    &:focus {
+      text-decoration: none;
+    }
+  }
+
+  @include bem.element('load-more') {
+    justify-self: center;
+    align-self: center;
+  }
+}

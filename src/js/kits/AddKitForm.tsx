@@ -45,6 +45,7 @@ const DIFFICULTY_CHOICES: DiffultyChoice[] = [
 ];
 
 const AddKitForm: React.FC<AddKitFormProps> = ({formId, onSubmit, initialValues}) => (
+  // TODO: add validation that brand, scale and name are required
   <Formik<FormValues>
     initialValues={{
       brand: initialValues?.brand ?? null,
